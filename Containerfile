@@ -1,28 +1,28 @@
-# Base image for Acquacotta
-# Contains slow-to-install infrastructure: RPMs, Python packages, Apache config
-# Rebuild only when dependencies change
+# Base image for Acquacotta: the runtime it runs on, with none of its code or
+# Python packages. Published as quay.io/crunchtools/acquacotta-base;
+# crunchtools/acquacotta builds FROM it and installs its locked dependencies,
+# its Apache config and its systemd units itself, so a change to any of them
+# never waits on a release here.
 #
-# Build: podman build -f Containerfile.base -t quay.io/fatherlinux/acquacotta-base .
+# Build: podman build -t quay.io/crunchtools/acquacotta-base .
 
-FROM registry.access.redhat.com/ubi10/ubi:latest
+FROM quay.io/crunchtools/ubi10-core:latest
 
-# Install system packages (slow)
-RUN dnf install -y python3.12 python3.12-pip httpd procps-ng && dnf clean all
+LABEL maintainer="fatherlinux"
+LABEL description="Acquacotta Base - Python 3.12, Apache httpd, systemd"
+LABEL version="2.38.0"
+
+# Python for gunicorn and the app, httpd as the reverse proxy in front of it,
+# systemd as PID 1 to supervise both.
+RUN dnf install -y python3.12 python3.12-pip httpd procps-ng systemd && dnf clean all
 
 WORKDIR /app
 
-# Install Python production dependencies (slow)
-COPY requirements.txt .
-RUN pip3.12 install --no-cache-dir -r requirements.txt
-
-# Apache HTTP reverse proxy configuration (SSL handled by external reverse proxy)
-COPY static/acquacotta-http.conf /etc/httpd/conf.d/acquacotta.conf
+# Plain HTTP on port 80: TLS ends at the external reverse proxy.
 RUN rm -f /etc/httpd/conf.d/ssl.conf /etc/httpd/conf.d/welcome.conf
 
-# Entrypoint script
-COPY static/entrypoint.sh /entrypoint.sh
-RUN chmod 755 /entrypoint.sh
-
-ENV FLASK_HOST=127.0.0.1
+RUN systemctl enable httpd
 
 EXPOSE 80
+
+ENTRYPOINT ["/sbin/init"]

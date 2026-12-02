@@ -1,0 +1,9 @@
+# Gourmand Configuration
+# Gourmand reads its defaults; nothing here is skipped.
+
+[checks]
+
+[severity]
+
+[output]
+format = "text"

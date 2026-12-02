@@ -1,0 +1,12 @@
+[tool.sdlc]
+repo-kinds = ["container-image"]
+# The release commit moves the image's version label with package.json.
+version-files = ["Containerfile"]
+# package.json only states the version sdlc releases from: no node code here.
+skip-stacks = ["node"]
+
+[tool.sdlc.image]
+image = "quay.io/crunchtools/acquacotta-base"
+boot = "systemd"
+boot-units = "httpd"
+contract-test = "bash tests/image/contract.sh \"$IMAGE\" base"
