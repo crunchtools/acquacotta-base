@@ -10,7 +10,7 @@ FROM quay.io/crunchtools/ubi10-core:latest
 
 LABEL maintainer="fatherlinux"
 LABEL description="Acquacotta Base - Python 3.12, Apache httpd, systemd"
-LABEL version="2.38.0"
+LABEL version="3.0.0"
 
 # Python for gunicorn and the app, httpd as the reverse proxy in front of it,
 # systemd as PID 1 to supervise both.
