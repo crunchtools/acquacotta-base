@@ -1,0 +1,9 @@
+# quay.io/crunchtools/acquacotta-base (Containerfile)
+exec /usr/bin/python3.12
+exec /usr/bin/pip3.12
+exec /usr/sbin/httpd
+exec /usr/bin/ps
+exec /sbin/init
+absent /etc/httpd/conf.d/ssl.conf
+absent /etc/httpd/conf.d/welcome.conf
+enabled httpd
