@@ -1,0 +1,14 @@
+# Gatehouse findings judged by a seat, with the reason.
+
+[[findings]]
+agent = "constitution"
+category = "constitution"
+file = "Containerfile"
+evidence = "RUN dnf install -y python3.12 python3.12-pip httpd procps-ng systemd && dnf clean all"
+status = "not-a-bug"
+reason = """
+These are RHEL RPMs from the UBI base's own repositories. The fleet records no \
+RPM lock: S4 has distro packages float so each weekly rebuild picks up current \
+errata, and S1's lockfiles are the language package managers'. This image \
+installs no language packages, so it has none to lock.
+"""

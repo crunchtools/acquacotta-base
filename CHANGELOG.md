@@ -11,8 +11,8 @@ All notable changes to this project are documented here. The format follows
 - The Acquacotta base image has its own repository, moved with its history from
   crunchtools/acquacotta's `Containerfile.base` (acquacotta 6297f45bff912db67e8363fbf98a57f23e6ca436).
   It publishes `quay.io/crunchtools/acquacotta-base` as before (a2186). Its
-  first release is 3.0.0, above every acquacotta version the old base was
-  tagged with.
+  first release is a major one, so its version is above every acquacotta
+  version the old base was tagged with.
 - An image contract (`tests/image/base.expect`) and a systemd boot gate with
   httpd up, in place of the old base's `boot = "none"`.
 
