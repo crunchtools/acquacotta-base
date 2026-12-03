@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The cosign key that signs releases comes from this repo's `cosign-signing` environment, which only the default branch and `v*.*.*` tags may use, instead of an org secret (a2198).
+
 ## [3.0.0] - 2026-12-02
 
 ### Added
