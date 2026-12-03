@@ -1,6 +1,6 @@
 {
   "name": "acquacotta-base",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "The version sdlc releases from; the image itself is the Containerfile."
 }
